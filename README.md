@@ -77,3 +77,45 @@ Review the codebase against the following security guidelines:
 * **Command Injection Check**: Scan `app.py` for standard command execution interfaces (`os.system`, `subprocess.Popen`, `os.popen`, `eval`, or `exec`). Ensure none are used.
 * **SQL Injection / Script Injection Check**: Audit the `InputSanitizer.sanitize_text` and `InputSanitizer.sanitize_budget` methods. Ensure any characters outside `[a-zA-Z0-9\s\-_,]` are strictly rejected via the whitelist regex validation pattern.
 * **Data Privacy / Persistence Check**: Ensure `LocalRecipeCache` stores data in memory by default. Verify no log files, SQLite DBs, or text files holding user-input criteria are created on disk unless the `persist_to_disk=True` parameter is explicitly enabled.
+
+---
+
+## Running in GUI Web Server Mode
+
+To launch the Stitch-designed interactive web dashboard interface locally:
+
+```bash
+python3 meal_planner/app.py --server
+```
+
+Open your browser and navigate to **[http://localhost:8080](http://localhost:8080)**.
+
+---
+
+## Deploying to Google Cloud Run
+
+This micro-app is fully containerized and compatible with serverless hosting environments like Google Cloud Run. The container listens dynamically on the `PORT` environment variable injected by Cloud Run.
+
+To build and deploy using the Google Cloud SDK:
+
+1. **Configure your gcloud project**:
+   ```bash
+   gcloud config set project YOUR_PROJECT_ID
+   ```
+
+2. **Build and push container image using Cloud Build**:
+   ```bash
+   gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/meal-planner meal_planner/
+   ```
+
+3. **Deploy to Cloud Run**:
+   ```bash
+   gcloud run deploy meal-planner \
+     --image gcr.io/YOUR_PROJECT_ID/meal-planner \
+     --platform managed \
+     --region us-central1 \
+     --allow-unauthenticated
+   ```
+
+Upon completion, Cloud Run will provide a secure HTTPS service URL to access the NutriPlan Clinical Dashboard online.
+

@@ -234,13 +234,38 @@ class MealPlannerService:
         # 3. Filter Recipe Database against excluded ingredients
         cleaned_exclusions = [e.lower().strip() for e in exclusions if e.strip()]
         
+        # Smart clinical allergen expansion
+        expanded_exclusions = []
+        for excl in cleaned_exclusions:
+            expanded_exclusions.append(excl)
+            # If the exclusion is generic "nut(s)", expand to specific nut varieties
+            if excl in ("nut", "nuts", "tree nut", "tree nuts", "allergic to nuts", "allergic to all nuts"):
+                expanded_exclusions.extend([
+                    "peanut", "walnut", "almond", "cashew", "hazelnut", 
+                    "pecan", "pistachio", "macadamia", "nut"
+                ])
+            elif excl in ("dairy", "milk", "allergic to milk"):
+                expanded_exclusions.extend([
+                    "milk", "yogurt", "butter", "cheese", "cream", "dairy"
+                ])
+        cleaned_exclusions = list(set(expanded_exclusions))
+        
         available_recipes = []
         for recipe in self.RECIPE_DATABASE:
             # Check if any recipe ingredient matches excluded list
             has_exclusion = False
             for ingredient in recipe["ingredients"]:
-                if any(excl in ingredient for excl in cleaned_exclusions):
-                    has_exclusion = True
+                for excl in cleaned_exclusions:
+                    if excl in ingredient:
+                        # Prevent false positives: "butter" exclusion should not block "peanut butter"
+                        if excl == "butter" and "peanut butter" in ingredient:
+                            continue
+                        # Prevent false positives: "milk" exclusion should not block "almond milk"
+                        if excl == "milk" and "almond milk" in ingredient:
+                            continue
+                        has_exclusion = True
+                        break
+                if has_exclusion:
                     break
             if not has_exclusion:
                 available_recipes.append(recipe)
@@ -472,7 +497,9 @@ def run_web_server(port: int = 8000):
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--server":
-        port_num = 8000
+        # Cloud Run compatibility: check PORT env var, then fallback to 8080
+        env_port = os.environ.get("PORT")
+        port_num = int(env_port) if env_port else 8080
         if len(sys.argv) > 2:
             try:
                 port_num = int(sys.argv[2])
