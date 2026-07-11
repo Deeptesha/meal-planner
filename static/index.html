@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriPlan - Clinical Vitality Daily Dashboard</title>
+  <!-- Modern clean typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" role="navigation" aria-label="Main Navigation">
+      <div class="brand-section">
+        <h1 class="brand-title">NutriPlan</h1>
+        <span class="brand-subtitle">CLINICAL VITALITY</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#" class="nav-item active" id="nav-meal-planner">
+          <span class="nav-icon" aria-hidden="true">📅</span>
+          Meal Planner
+        </a>
+        <a href="#" class="nav-item" id="nav-grocery-list">
+          <span class="nav-icon" aria-hidden="true">🛒</span>
+          Grocery List
+        </a>
+        <a href="#" class="nav-item" id="nav-budget-analytics">
+          <span class="nav-icon" aria-hidden="true">📊</span>
+          Budget Analytics
+        </a>
+        <a href="#" class="nav-item" id="nav-settings">
+          <span class="nav-icon" aria-hidden="true">⚙️</span>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button class="btn btn-new-plan" id="btn-new-plan" aria-label="Create a new meal plan">
+          <span class="btn-icon" aria-hidden="true">+</span> New Plan
+        </button>
+      </div>
+
+      <!-- User Profile at bottom of sidebar -->
+      <div class="user-profile" id="user-profile-section">
+        <div class="profile-avatar-container">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop" alt="Dr. Sarah Chen" class="profile-avatar">
+        </div>
+        <div class="profile-info">
+          <h2 class="profile-name">Dr. Sarah Chen</h2>
+          <span class="profile-role">Lead Dietitian</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN BODY CONTENT -->
+    <main class="main-content" role="main">
+      <!-- Top header with search & notification -->
+      <header class="main-header">
+        <div class="search-bar-container">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="text" class="search-input" id="search-input" placeholder="Search nutrients, meals, or reports..." aria-label="Search dashboard">
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button notification-button" aria-label="Notifications" id="notification-btn">
+            <span class="icon-label" aria-hidden="true">🔔</span>
+            <span class="notification-badge" aria-hidden="true"></span>
+          </button>
+          <button class="icon-button help-button" aria-label="Help Center" id="help-btn">
+            <span class="icon-label" aria-hidden="true">❓</span>
+          </button>
+          <div class="avatar-header-container">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop" alt="User Profile Avatar" class="header-avatar">
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard title block -->
+      <div class="dashboard-title-row">
+        <div>
+          <h2 class="dashboard-title" id="main-title">Daily Dashboard</h2>
+          <p class="dashboard-subtitle" id="dashboard-date-info">Precision-crafted nutrition for Wednesday, Oct 25</p>
+        </div>
+        <div class="metabolic-card" id="metabolic-card-info" tabindex="0">
+          <div class="metabolic-icon" aria-hidden="true">📈</div>
+          <div class="metabolic-text-group">
+            <span class="metabolic-label">METABOLIC RATE</span>
+            <span class="metabolic-value">2,450 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meal planner layout: 2 columns (left = meal cards, right = summary panels) -->
+      <div class="planner-grid">
+        <!-- Left Side: Meal Plan Cards -->
+        <section class="meal-plan-section" aria-labelledby="meal-plan-heading">
+          <div class="section-header-row">
+            <h3 id="meal-plan-heading" class="section-title">Daily Meal Plan</h3>
+            <div class="tag-row" aria-label="Dietary Focus Tags">
+              <span class="tag tag-protein">Protein Focus</span>
+              <span class="tag tag-glycemic">Low Glycemic</span>
+            </div>
+          </div>
+
+          <div class="meal-cards-container" id="meal-cards-container">
+            <!-- BREAKFAST CARD -->
+            <article class="meal-card" aria-labelledby="breakfast-title">
+              <div class="meal-card-image-wrapper">
+                <img src="assets/blueberry_yogurt.jpg" alt="Blueberry Chia Greek Yogurt bowl topped with nuts and chia seeds" class="meal-card-image">
+              </div>
+              <div class="meal-card-body">
+                <div class="meal-card-header">
+                  <span class="meal-time">BREAKFAST • 08:00 AM</span>
+                  <button class="btn-more-options" aria-label="More options for breakfast">•••</button>
+                </div>
+                <h4 class="meal-title" id="breakfast-title">Blueberry Chia Greek Yogurt</h4>
+                <p class="meal-description">Non-fat Greek yogurt, fresh blueberries, organic chia seeds, crushed walnuts.</p>
+                <div class="meal-nutrients">
+                  <span class="nutrient-badge"><strong>CALORIES</strong> 320 kcal</span>
+                  <span class="nutrient-badge"><strong>PROTEIN</strong> 24g</span>
+                  <span class="nutrient-badge"><strong>CARBS</strong> 18g</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- LUNCH CARD -->
+            <article class="meal-card" aria-labelledby="lunch-title">
+              <div class="meal-card-image-wrapper">
+                <img src="assets/chickpea_bowl.jpg" alt="Roasted Chickpea Quinoa Salad Bowl" class="meal-card-image">
+              </div>
+              <div class="meal-card-body">
+                <div class="meal-card-header">
+                  <span class="meal-time">LUNCH • 01:30 PM</span>
+                  <button class="btn-more-options" aria-label="More options for lunch">•••</button>
+                </div>
+                <h4 class="meal-title" id="lunch-title">Roasted Chickpea Quinoa Bowl</h4>
+                <p class="meal-description">Quinoa base, spiced chickpeas, cucumbers, lemon-tahini dressing, parsley.</p>
+                <div class="meal-nutrients">
+                  <span class="nutrient-badge"><strong>CALORIES</strong> 540 kcal</span>
+                  <span class="nutrient-badge"><strong>PROTEIN</strong> 18g</span>
+                  <span class="nutrient-badge"><strong>FIBER</strong> 12g</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- DINNER CARD -->
+            <article class="meal-card" aria-labelledby="dinner-title">
+              <div class="meal-card-image-wrapper">
+                <img src="assets/salmon_plate.jpg" alt="Pan-Seared Salmon on a bed of lentils and spinach" class="meal-card-image">
+              </div>
+              <div class="meal-card-body">
+                <div class="meal-card-header">
+                  <span class="meal-time">DINNER • 07:00 PM</span>
+                  <button class="btn-more-options" aria-label="More options for dinner">•••</button>
+                </div>
+                <h4 class="meal-title" id="dinner-title">Lentil-Bedded Wild Salmon</h4>
+                <p class="meal-description">Sustainably caught salmon, braised brown lentils, wilted baby spinach, lemon zest.</p>
+                <div class="meal-nutrients">
+                  <span class="nutrient-badge"><strong>CALORIES</strong> 480 kcal</span>
+                  <span class="nutrient-badge"><strong>OMEGA-3</strong> High</span>
+                  <span class="nutrient-badge"><strong>PROTEIN</strong> 32g</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Right Side: Panel Controls -->
+        <aside class="dashboard-panels">
+          <!-- GROCERY CHECKLIST PANEL -->
+          <section class="panel panel-grocery" aria-labelledby="grocery-heading">
+            <div class="panel-header-row">
+              <h3 id="grocery-heading" class="panel-title">Grocery List</h3>
+              <button class="btn-panel-options" aria-label="Grocery list options">
+                <span aria-hidden="true">⌥</span>
+              </button>
+            </div>
+            
+            <div class="grocery-checklist" id="grocery-checklist">
+              <div class="checklist-item">
+                <input type="checkbox" id="item-yogurt" class="checklist-checkbox">
+                <label for="item-yogurt">Greek Yogurt (500g)</label>
+              </div>
+              <div class="checklist-item">
+                <input type="checkbox" id="item-blueberries" class="checklist-checkbox">
+                <label for="item-blueberries">Fresh Blueberries</label>
+              </div>
+              <div class="checklist-item checked-item">
+                <input type="checkbox" id="item-lentils" class="checklist-checkbox" checked>
+                <label for="item-lentils">Brown Lentils (1lb)</label>
+              </div>
+              <div class="checklist-item">
+                <input type="checkbox" id="item-salmon" class="checklist-checkbox">
+                <label for="item-salmon">Wild Salmon Fillet</label>
+              </div>
+              <div class="checklist-item">
+                <input type="checkbox" id="item-spinach" class="checklist-checkbox">
+                <label for="item-spinach">Baby Spinach</label>
+              </div>
+            </div>
+
+            <button class="btn btn-export" id="btn-export-list">Export to Mobile</button>
+          </section>
+
+          <!-- BUDGET ANALYSIS PANEL -->
+          <section class="panel panel-budget" aria-labelledby="budget-heading">
+            <div class="panel-header-row">
+              <h3 id="budget-heading" class="panel-title">Budget Analysis</h3>
+              <span class="badge badge-feasibility badge-high" id="feasibility-badge">HIGH FEASIBILITY</span>
+            </div>
+
+            <div class="budget-price-container">
+              <span class="budget-price" id="budget-amount-display">$15.50</span>
+              <span class="budget-period">/ day estimated</span>
+            </div>
+
+            <!-- Optimization tips box -->
+            <div class="optimization-card">
+              <div class="optimization-header">
+                <span class="optimization-icon" aria-hidden="true">ℹ️</span>
+                <span class="optimization-title">Optimization Substitutions</span>
+              </div>
+              <ul class="optimization-list" id="optimization-substitutions-list">
+                <li>
+                  <span class="opt-desc">Lentils instead of Beef</span>
+                  <span class="opt-diff">-$4.20</span>
+                </li>
+                <li>
+                  <span class="opt-desc">Bulk Chia Seeds</span>
+                  <span class="opt-diff">-$1.10</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- QUICK MODIFICATION PANEL -->
+          <section class="panel panel-modification" aria-labelledby="modification-heading">
+            <h3 id="modification-heading" class="panel-title">Quick Modification</h3>
+            <div class="input-action-group">
+              <input type="text" class="modification-input" id="modification-input" placeholder="Add ingredients or exclusion..." aria-label="Enter ingredients or budget modification">
+              <button class="btn-modification-send" id="btn-modification-send" aria-label="Apply modification">
+                <span aria-hidden="true">▶</span>
+              </button>
+            </div>
+            <p class="modification-help-text">Example: "Exclude peanuts", "Add protein powder", or "Budget 12.00"</p>
+          </section>
+        </aside>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="app-footer">
+        <div class="footer-left">
+          <span class="footer-status-indicator active" id="security-badge-dot"></span>
+          <span class="footer-status-text" id="security-status-text">SECURITY CHECK: PASSED</span>
+          <span class="footer-divider">|</span>
+          <span class="footer-version" id="footer-logic-version">Logic Version: 1.0.4-clinical</span>
+        </div>
+        <div class="footer-right">
+          <span>&copy; 2026 NutriPlan Clinical Systems. All data encrypted.</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
